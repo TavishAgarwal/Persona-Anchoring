@@ -1,0 +1,20 @@
+# E1 (primary): commons, full 9-arm design x 3 mixes x 10 paired seeds, per model.
+# Run each model with --model-index i. Every arm runs on every model (no subset designs).
+experiment: e1_commons
+env: commons
+arms: [no_persona, unanchored, structure_only, light, scramble_id, flip_disp, scramble_cross, pinned, strong]
+mixes: [coop, mixed, selfish]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+scenario:
+  n_agents: 10
+  n_rounds: 24
+  memory_rounds: 4
+  reinject_every: 3
+  regen_noise_sd: 0.05
+# Within-family capability ladder (Nemotron-3: 3B / 12B / 55B active params) + cross-family replicate.
+# All confirmed callable on this NVIDIA account (outputs/v2/nim_probe.json). Thinking disabled for Nemotron.
+models:
+  - {provider: nvidia, model: nvidia/nemotron-3-super-120b-a12b, temperature: 0.7, max_tokens: 160, extra_body: {chat_template_kwargs: {enable_thinking: false}}}
+  - {provider: nvidia, model: nvidia/nemotron-3.5-lightning-30b-a3b, temperature: 0.7, max_tokens: 160, extra_body: {chat_template_kwargs: {enable_thinking: false}}}
+  - {provider: nvidia, model: nvidia/nemotron-3-ultra-550b-a55b, temperature: 0.7, max_tokens: 160, extra_body: {chat_template_kwargs: {enable_thinking: false}}}
+  - {provider: nvidia, model: openai/gpt-oss-20b, temperature: 0.7, max_tokens: 600, extra_body: {reasoning_effort: low}}

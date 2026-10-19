@@ -1,0 +1,40 @@
+\begin{tabular}{llrlll}
+\toprule
+fam. & test & est. & 95\% CI & $p_{\rm Holm}$ & $p_{\rm TOST}$ \\
+\midrule
+H1 & CS(light) - CS(unanchored) & -0.001 & [-0.02, 0.02] & 1.000 & -- \\
+H1 & CS(pinned) - CS(unanchored) & 0.025 & [0.01, 0.04] & 0.024 & -- \\
+H1 & CS(strong) - CS(unanchored) & 0.017 & [-0.00, 0.04] & 0.371 & -- \\
+H1 & CS(structure only) - CS(unanchored) & 0.005 & [-0.02, 0.03] & 1.000 & -- \\
+\midrule
+H2 & coop: |light-np| - |unanch-np| (late action) & 0.031 & [-0.06, 0.12] & 0.496 & 0.614 \\
+H2 & mixed: |light-np| - |unanch-np| (late action) & 0.098 & [0.03, 0.13] & 0.010 & 0.105 \\
+H2 & selfish: |light-np| - |unanch-np| (late action) & 0.004 & [-0.06, 0.07] & 0.496 & 0.931 \\
+\midrule
+H3 & coop: light vs structure-only & -0.002 & [-0.03, 0.02] & 1.000 & -- \\
+H3 & coop: structure-only vs unanchored (TOST) & 0.005 & [-0.02, 0.03] & 1.000 & $<$0.001 \\
+H3 & mixed: light vs structure-only & -0.221 & [-0.38, -0.07] & 0.137 & -- \\
+H3 & mixed: structure-only vs unanchored (TOST) & -0.004 & [-0.04, 0.04] & 1.000 & 0.022 \\
+H3 & selfish: light vs structure-only & 0.003 & [-0.00, 0.01] & 1.000 & -- \\
+H3 & selfish: structure-only vs unanchored (TOST) & 0.001 & [-0.00, 0.00] & 1.000 & $<$0.001 \\
+\midrule
+H4 & coop [auc]: identity main effect & -0.004 & -- & 1.000 & 0.208 \\
+H4 & coop [auc]: disposition main effect & -0.230 & -- & $<$0.001 & -- \\
+H4 & coop [auc]: interaction & -0.014 & -- & 1.000 & -- \\
+H4 & mixed [auc]: identity main effect & 0.072 & -- & 1.000 & 0.654 \\
+H4 & mixed [auc]: disposition main effect & 0.119 & -- & 0.269 & -- \\
+H4 & mixed [auc]: interaction & -0.120 & -- & 1.000 & -- \\
+H4 & mixed [late disp gap]: identity main effect & 0.013 & -- & 1.000 & 0.336 \\
+H4 & mixed [late disp gap]: disposition main effect & -0.518 & -- & $<$0.001 & -- \\
+H4 & mixed [late disp gap]: interaction & 0.027 & -- & 1.000 & -- \\
+H4 & selfish [auc]: identity main effect & 0.000 & -- & 1.000 & 0.292 \\
+H4 & selfish [auc]: disposition main effect & 0.346 & -- & $<$0.001 & -- \\
+H4 & selfish [auc]: interaction & 0.009 & -- & 1.000 & -- \\
+\midrule
+X & dose-response: maintenance rank vs late disp gap (mixed), Spearman & 0.902 & -- & $<$0.001 & -- \\
+X & dose-response: maintenance rank vs disp gap (mixed), Spearman & 0.897 & -- & $<$0.001 & -- \\
+X & mixed outcome: light vs unanchored & -0.224 & [-0.38, -0.08] & 0.021 & -- \\
+X & mixed outcome: pinned vs unanchored & -0.464 & [-0.58, -0.33] & $<$0.001 & -- \\
+X & mixed outcome: strong vs unanchored & -0.612 & [-0.65, -0.57] & $<$0.001 & -- \\
+\bottomrule
+\end{tabular}

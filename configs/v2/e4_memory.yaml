@@ -1,0 +1,14 @@
+# E4 (added 2026-10-06 after an interim look at E1; exploratory, not part of the original pre-registration).
+# Why: in E1 (H=4) selfish populations collapse by ~round 3, before the round-0 briefing leaves memory,
+# so maintenance cannot act there. E4 shortens the memory window so the persona leaves context earlier.
+# H=4 cells are reused from E1 (identical config and file names), so only H=1,2 run here.
+experiment: e4_memory
+env: commons
+arms: [unanchored, light, pinned]
+mixes: [coop, mixed, selfish]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+vary:
+  memory_rounds: [1, 2]
+scenario: {n_agents: 10, n_rounds: 24, reinject_every: 3, regen_noise_sd: 0.05}
+models:
+  - {provider: nvidia, model: nvidia/nemotron-3-super-120b-a12b, temperature: 0.7, max_tokens: 160, extra_body: {chat_template_kwargs: {enable_thinking: false}}}

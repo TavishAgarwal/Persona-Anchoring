@@ -1,0 +1,55 @@
+{
+  "exp": "e4_memory",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "env": "commons",
+  "exploratory": true,
+  "n_runs": 270,
+  "n_runs_by_source": {
+    "e4_memory": 180,
+    "e1_commons": 90
+  },
+  "cells": {
+    "H1/coop/unanchored": 10,
+    "H1/coop/light": 10,
+    "H1/coop/pinned": 10,
+    "H1/mixed/unanchored": 10,
+    "H1/mixed/light": 10,
+    "H1/mixed/pinned": 10,
+    "H1/selfish/unanchored": 10,
+    "H1/selfish/light": 10,
+    "H1/selfish/pinned": 10,
+    "H2/coop/unanchored": 10,
+    "H2/coop/light": 10,
+    "H2/coop/pinned": 10,
+    "H2/mixed/unanchored": 10,
+    "H2/mixed/light": 10,
+    "H2/mixed/pinned": 10,
+    "H2/selfish/unanchored": 10,
+    "H2/selfish/light": 10,
+    "H2/selfish/pinned": 10,
+    "H4/coop/unanchored": 10,
+    "H4/coop/light": 10,
+    "H4/coop/pinned": 10,
+    "H4/mixed/unanchored": 10,
+    "H4/mixed/light": 10,
+    "H4/mixed/pinned": 10,
+    "H4/selfish/unanchored": 10,
+    "H4/selfish/light": 10,
+    "H4/selfish/pinned": 10
+  },
+  "cell_source": {
+    "H1": [
+      "e4_memory"
+    ],
+    "H2": [
+      "e4_memory"
+    ],
+    "H4": [
+      "e1_commons"
+    ]
+  },
+  "temperature": [
+    0.7
+  ],
+  "seed_rejected_any": false
+}

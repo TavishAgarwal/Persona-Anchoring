@@ -1,0 +1,423 @@
+{
+  "outcome": "auc",
+  "sesoi": 0.05,
+  "families": {
+    "H1": [
+      {
+        "test": "CS(light) - CS(unanchored)",
+        "estimate": 0.09243015803331556,
+        "ci": [
+          0.006169007715273972,
+          0.24618350986743184
+        ],
+        "p": 0.23654606910704923,
+        "p_holm": 0.7734598692197925
+      },
+      {
+        "test": "CS(pinned) - CS(unanchored)",
+        "estimate": 0.10144887613333098,
+        "ci": [
+          0.016013382238412033,
+          0.2548385327220107
+        ],
+        "p": 0.19336496730494812,
+        "p_holm": 0.7734598692197925
+      },
+      {
+        "test": "CS(strong) - CS(unanchored)",
+        "estimate": 0.09722521111447868,
+        "ci": [
+          0.011799045623972585,
+          0.25044568477887436
+        ],
+        "p": 0.2126051912746918,
+        "p_holm": 0.7734598692197925
+      },
+      {
+        "test": "CS(structure_only) - CS(unanchored)",
+        "estimate": 0.01849728723336419,
+        "ci": [
+          -0.17708093773912498,
+          0.22315327591258013
+        ],
+        "p": 0.8595339420977071,
+        "p_holm": 0.8595339420977071
+      }
+    ],
+    "H2": [
+      {
+        "test": "coop: |light-np| - |unanch-np| (late action)",
+        "estimate": 0.14179375000000002,
+        "ci": [
+          0.01096250000000004,
+          0.1812565625
+        ],
+        "p": 0.0155,
+        "tost_unanch_vs_np": 0.21350210081320217,
+        "p_holm": 0.0465
+      },
+      {
+        "test": "mixed: |light-np| - |unanch-np| (late action)",
+        "estimate": 0.0689015667875375,
+        "ci": [
+          -0.07124819476430178,
+          0.15229302035354722
+        ],
+        "p": 0.2407,
+        "tost_unanch_vs_np": 0.31691045988525884,
+        "p_holm": 0.4814
+      },
+      {
+        "test": "selfish: |light-np| - |unanch-np| (late action)",
+        "estimate": -0.014344280024092493,
+        "ci": [
+          -0.06648381785552679,
+          0.05885680722806224
+        ],
+        "p": 0.5501,
+        "tost_unanch_vs_np": 0.2905668550305708,
+        "p_holm": 0.5501
+      }
+    ],
+    "H3": [
+      {
+        "test": "coop: light vs structure-only",
+        "estimate": 0.009850015011544255,
+        "ci": [
+          0.0002530354518949926,
+          0.021100145253211015
+        ],
+        "p": 0.10993189271445211,
+        "g": 0.7429528607632866,
+        "p_holm": 0.6595913562867126
+      },
+      {
+        "test": "coop: structure-only vs unanchored (TOST)",
+        "estimate": 0.013238333110413336,
+        "ci": [
+          -0.004894044438629189,
+          0.032422138937465324
+        ],
+        "p": 0.2058676534294518,
+        "p_tost": 0.0011179688200830605,
+        "p_holm": 1.0
+      },
+      {
+        "test": "mixed: light vs structure-only",
+        "estimate": -0.06767861387827723,
+        "ci": [
+          -0.2039798574096598,
+          0.024087393338296473
+        ],
+        "p": 0.31911954695878686,
+        "g": -0.44943385937653973,
+        "p_holm": 1.0
+      },
+      {
+        "test": "mixed: structure-only vs unanchored (TOST)",
+        "estimate": 0.005109146901088879,
+        "ci": [
+          -0.0324629021888378,
+          0.043999350295184786
+        ],
+        "p": 0.8092082055322026,
+        "p_tost": 0.022683942166164185,
+        "p_holm": 1.0
+      },
+      {
+        "test": "selfish: light vs structure-only",
+        "estimate": -0.06408285578840711,
+        "ci": [
+          -0.1987633087766971,
+          0.007986383785617642
+        ],
+        "p": 0.3562308809274529,
+        "g": -0.41639122391807404,
+        "p_holm": 1.0
+      },
+      {
+        "test": "selfish: structure-only vs unanchored (TOST)",
+        "estimate": -0.005258954122950854,
+        "ci": [
+          -0.21662548032045123,
+          0.18922414376836624
+        ],
+        "p": 0.9580808650708535,
+        "p_tost": 0.3278291104851111,
+        "p_holm": 1.0
+      }
+    ],
+    "H4": [
+      {
+        "test": "coop [auc]: identity main effect",
+        "estimate": 0.018772150862280457,
+        "p": 0.6335934246858206,
+        "p_tost": 0.24190337735580797,
+        "p_holm": 1.0
+      },
+      {
+        "test": "coop [auc]: disposition main effect",
+        "estimate": -0.1516324900849113,
+        "p": 0.00011794667198849088,
+        "p_holm": 0.0011794667198849087
+      },
+      {
+        "test": "coop [auc]: interaction",
+        "estimate": 0.04369556519689266,
+        "p": 0.5790494377230837,
+        "p_holm": 1.0
+      },
+      {
+        "test": "mixed [auc]: identity main effect",
+        "estimate": -0.027332472841599564,
+        "p": 0.5922630964972476,
+        "p_tost": 0.3208670155044408,
+        "p_holm": 1.0
+      },
+      {
+        "test": "mixed [auc]: disposition main effect",
+        "estimate": 0.06341351026599651,
+        "p": 0.21403724962501236,
+        "p_holm": 1.0
+      },
+      {
+        "test": "mixed [auc]: interaction",
+        "estimate": 0.03546461191704353,
+        "p": 0.7282523026622806,
+        "p_holm": 1.0
+      },
+      {
+        "test": "mixed [late_disp_gap]: identity main effect",
+        "estimate": 0.00040564160056478366,
+        "p": 0.985733024211253,
+        "p_tost": 0.2597014098088867,
+        "p_holm": 1.0
+      },
+      {
+        "test": "mixed [late_disp_gap]: disposition main effect",
+        "estimate": -0.450821283583182,
+        "p": 6.885705037725222e-88,
+        "p_holm": 8.262846045270267e-87
+      },
+      {
+        "test": "mixed [late_disp_gap]: interaction",
+        "estimate": 0.06373871679887036,
+        "p": 0.16005060515783498,
+        "p_holm": 1.0
+      },
+      {
+        "test": "selfish [auc]: identity main effect",
+        "estimate": 0.032767740318855765,
+        "p": 0.6396323809914447,
+        "p_tost": 0.4413676792901361,
+        "p_holm": 1.0
+      },
+      {
+        "test": "selfish [auc]: disposition main effect",
+        "estimate": 0.5941401459713842,
+        "p": 2.0740152679729893e-17,
+        "p_holm": 2.281416794770288e-16
+      },
+      {
+        "test": "selfish [auc]: interaction",
+        "estimate": 0.009549294899388286,
+        "p": 0.9456072009427756,
+        "p_holm": 1.0
+      }
+    ],
+    "X": [
+      {
+        "test": "dose-response: maintenance rank vs late_disp_gap (mixed), Spearman",
+        "estimate": 0.9016142095519148,
+        "p": 0.0001999600079984003,
+        "p_holm": 0.0009998000399920016
+      },
+      {
+        "test": "dose-response: maintenance rank vs disp_gap (mixed), Spearman",
+        "estimate": 0.9329523031752481,
+        "p": 0.0001999600079984003,
+        "p_holm": 0.0009998000399920016
+      },
+      {
+        "test": "mixed outcome: light vs unanchored",
+        "estimate": -0.06256946697718835,
+        "ci": [
+          -0.20158307187725086,
+          0.03215276034127245
+        ],
+        "p": 0.35799455532122176,
+        "g": -0.41247050368829785,
+        "p_holm": 0.35799455532122176
+      },
+      {
+        "test": "mixed outcome: pinned vs unanchored",
+        "estimate": -0.2748680161004705,
+        "ci": [
+          -0.4177811320047252,
+          -0.1415429017455297
+        ],
+        "p": 0.004783136576919146,
+        "g": -1.5534513490715678,
+        "p_holm": 0.014349409730757438
+      },
+      {
+        "test": "mixed outcome: strong vs unanchored",
+        "estimate": -0.2063374079222805,
+        "ci": [
+          -0.36947634829044246,
+          -0.07741711541538213
+        ],
+        "p": 0.02661092401769161,
+        "g": -1.1174972295624392,
+        "p_holm": 0.05322184803538322
+      }
+    ]
+  },
+  "composition_sensitivity": {
+    "no_persona": {
+      "cs": -0.014788632122332501,
+      "ci": [
+        -0.08300045703904446,
+        0.03297538670396717
+      ]
+    },
+    "unanchored": {
+      "cs": 0.7992035743418553,
+      "ci": [
+        0.6450816926686105,
+        0.8843430472617196
+      ]
+    },
+    "structure_only": {
+      "cs": 0.8177008615752195,
+      "ci": [
+        0.6827289709629671,
+        0.8915607068506419
+      ]
+    },
+    "light": {
+      "cs": 0.8916337323751709,
+      "ci": [
+        0.883816612953022,
+        0.8989106935462694
+      ]
+    },
+    "scramble_id": {
+      "cs": 0.8605650077698433,
+      "ci": [
+        0.8021314928116491,
+        0.8945484283234819
+      ]
+    },
+    "flip_disp": {
+      "cs": 0.12878796117012303,
+      "ci": [
+        -0.08161692528529811,
+        0.3527524158048177
+      ]
+    },
+    "scramble_cross": {
+      "cs": 0.1318655068622998,
+      "ci": [
+        -0.027239767799091298,
+        0.3210006190127186
+      ]
+    },
+    "pinned": {
+      "cs": 0.9006524504751863,
+      "ci": [
+        0.8971499073955648,
+        0.9041072956666529
+      ]
+    },
+    "strong": {
+      "cs": 0.896428785456334,
+      "ci": [
+        0.8923309088846335,
+        0.9000700819798574
+      ]
+    }
+  },
+  "survival": [
+    {
+      "test": "mixed: log-rank light vs unanchored",
+      "chi2": 1.0,
+      "p": 0.31731050786291415,
+      "median_rounds": {
+        "light": 24.0,
+        "unanchored": 24.0
+      },
+      "p_holm": 0.9519315235887424
+    },
+    {
+      "test": "mixed: log-rank pinned vs unanchored",
+      "chi2": 4.764460994474119,
+      "p": 0.029053155003340825,
+      "median_rounds": {
+        "pinned": 24.0,
+        "unanchored": 24.0
+      },
+      "p_holm": 0.20337208502338577
+    },
+    {
+      "test": "mixed: log-rank strong vs unanchored",
+      "chi2": 2.1095700416088756,
+      "p": 0.14638044045918175,
+      "median_rounds": {
+        "strong": 24.0,
+        "unanchored": 24.0
+      },
+      "p_holm": 0.585521761836727
+    },
+    {
+      "test": "selfish: log-rank light vs unanchored",
+      "chi2": 0.03090866837090402,
+      "p": 0.8604443029169008,
+      "median_rounds": {
+        "light": 5.0,
+        "unanchored": 5.0
+      },
+      "p_holm": 1.0
+    },
+    {
+      "test": "selfish: log-rank pinned vs unanchored",
+      "chi2": 4.75,
+      "p": 0.029298294404550562,
+      "median_rounds": {
+        "pinned": 5.0,
+        "unanchored": 5.0
+      },
+      "p_holm": 0.20337208502338577
+    },
+    {
+      "test": "selfish: log-rank strong vs unanchored",
+      "chi2": 4.75,
+      "p": 0.029298294404550562,
+      "median_rounds": {
+        "strong": 5.0,
+        "unanchored": 5.0
+      },
+      "p_holm": 0.20337208502338577
+    },
+    {
+      "test": "selfish: log-rank structure_only vs unanchored",
+      "chi2": 0.11992786293958521,
+      "p": 0.7291127411575344,
+      "median_rounds": {
+        "structure_only": 5.0,
+        "unanchored": 5.0
+      },
+      "p_holm": 1.0
+    },
+    {
+      "test": "selfish: log-rank no_persona vs unanchored",
+      "chi2": 16.29317453046266,
+      "p": 5.425904173717022e-05,
+      "median_rounds": {
+        "no_persona": 24.0,
+        "unanchored": 5.0
+      },
+      "p_holm": 0.00043407233389736177
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Tested with Python 3.14
+numpy==2.5.1
+pandas==3.0.5
+scipy==1.18.0
+statsmodels==0.14.6
+matplotlib==3.11.1
+pyyaml==6.0.3
+openai==2.52.0   # only needed to run new simulations
+pytest==9.1.1    # only needed for tests/
