@@ -21,11 +21,13 @@ OUTPUTS = ROOT / "outputs" / "v2" / "e1_commons"
 
 sys.path.insert(0, str(ROOT))
 from persona_sim.v2.metrics import action_series  # noqa: E402
-# Paper order: Nemotron ladder by active parameters, then the cross-family model.
+# Paper order: Nemotron ladder by active parameters, then the cross-family models
+# (gpt-oss on NVIDIA's API; OLMo-3 7B Instruct, open weights, on local Ollama = E6).
 MODELS = [("Lightning", "nvidia__nemotron-3.5-lightning-30b-a3b"),
           ("Super", "nvidia__nemotron-3-super-120b-a12b"),
           ("Ultra", "nvidia__nemotron-3-ultra-550b-a55b"),
-          ("gpt-oss", "openai__gpt-oss-20b")]
+          ("gpt-oss", "openai__gpt-oss-20b"),
+          ("OLMo-3 7B", "olmo-3-ctx8k_7b-instruct")]
 
 
 def _test(res: dict, fam: str, prefix: str) -> dict:

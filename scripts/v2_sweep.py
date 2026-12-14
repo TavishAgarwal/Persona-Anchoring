@@ -54,6 +54,22 @@ def build_grid(cfg: dict, sampling: SamplingSpec) -> list[Scenario]:
     return grid
 
 
+def lock_or_exit(path: Path):
+    """Hold an exclusive lock on `path` while the process lives, or exit if another sweep holds it."""
+    f = open(path, "a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        raise SystemExit(f"another sweep is already running these runs ({path}); stop it first")
+    return f
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("config")
@@ -99,6 +115,11 @@ def main(argv: list[str] | None = None) -> int:
               f"(collapsed runs end early; expect ~30-40% less)")
         return 0
 
+    if not args.mock:  # two sweeps on the same runs corrupt files and double the load on the server
+        n_shards = int(args.shard.split("/")[1]) if args.shard else 1
+        name = "all" if n_shards == 1 else args.shard.replace("/", "of")
+        _lock = lock_or_exit(out_dir / f".sweep-{name}.lock")  # noqa: F841 (held until exit)
+
     cache = Path(args.out_root) / "cache" / f"{sampling.provider}__{slug(sampling.model)}.sqlite"
     llm = make_llm(sampling, cache_path=None if args.mock else cache, rpm=args.rpm)
     t0, done, failed = time.time(), 0, 0
@@ -107,9 +128,9 @@ def main(argv: list[str] | None = None) -> int:
         client = make_llm(sc.sampling, seed=sc.seed) if args.mock else llm
         log = run_community(sc, client, log_prompts=(sc.seed == args.log_prompts_seed))
         log["metrics"] = run_metrics(log)
-        tmp = out_dir / f".{sc.run_id}.json.tmp"
+        tmp = out_dir / f".{sc.run_id}.{os.getpid()}.json.tmp"
         tmp.write_text(json.dumps(log))
-        tmp.rename(out_dir / f"{sc.run_id}.json")
+        os.replace(tmp, out_dir / f"{sc.run_id}.json")
         return sc.run_id
 
     with ThreadPoolExecutor(max_workers=1 if args.mock else args.workers) as ex:

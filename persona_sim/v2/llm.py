@@ -19,6 +19,10 @@ LLM_BASE_URL overrides the provider's endpoint (e.g. a second local Ollama serve
 Rate limiting is process-wide per provider (all worker threads share one limiter). Every
 response is cached on disk (sqlite), keyed by the full request, so an interrupted sweep
 resumes by replaying cached calls; with per-call seeds the replay is exact.
+
+A reply with no text, no finish reason and no token usage is a server failure, not an answer
+(Ollama returns one with HTTP 200 when the GPU runs out of memory): it is retried, never
+cached, and such entries already in a cache are ignored.
 """
 from __future__ import annotations
 
@@ -72,6 +76,11 @@ class Reply:
     finish_reason: str = ""
     latency_s: float = 0.0
     cached: bool = False
+
+
+def _hollow(r: dict) -> bool:
+    """True for a server-failure reply: no text, no finish reason, no prompt tokens."""
+    return not str(r.get("text") or "").strip() and not r.get("finish_reason") and not r.get("prompt_tokens")
 
 
 class LLM(Protocol):
@@ -179,7 +188,7 @@ class ChatClient:
         for k, v in self.extra_body.items():
             payload[k] = v
         key = hashlib.sha256(json.dumps([self.provider, payload], sort_keys=True).encode()).hexdigest()
-        if self.cache and (hit := self.cache.get(key)) is not None:
+        if self.cache and (hit := self.cache.get(key)) is not None and not _hollow(hit):
             return Reply(**{**hit, "cached": True})
 
         delay, last = 2.0, None
@@ -216,6 +225,11 @@ class ChatClient:
                         completion_tokens=int(getattr(usage, "completion_tokens", 0) or 0) if usage else 0,
                         finish_reason=str(choice.finish_reason or ""),
                         latency_s=round(time.monotonic() - t0, 3))
+            if _hollow(out.__dict__):
+                last = RuntimeError("empty reply with no finish reason or token usage (server error)")
+                time.sleep(delay)
+                delay = min(delay * 2, 120.0)
+                continue
             if self.cache:
                 d = out.__dict__.copy()
                 d.pop("cached")
@@ -279,4 +293,5 @@ def make_llm(sampling, cache_path: Path | None = None, rpm: float | None = None,
     return ChatClient(sampling.provider, sampling.model, temperature=sampling.temperature,
                       max_tokens=sampling.max_tokens, top_p=sampling.top_p, pass_seed=sampling.pass_seed,
                       system_as_user=sampling.system_as_user, rpm=rpm, cache_path=cache_path,
-                      extra_body=sampling.extra_body)
+                      extra_body=sampling.extra_body,
+                      timeout_s=float(os.environ.get("LLM_TIMEOUT", 120)))  # env: slow endpoints

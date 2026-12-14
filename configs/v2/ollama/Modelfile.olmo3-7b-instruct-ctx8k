@@ -1,0 +1,6 @@
+# E6: OLMo-3 7B Instruct with an 8k context window. Ollama's default (4096) is too close to our longest
+# prompts (~3.4k tokens with the Nemotron tokenizer, plus up to 160 output tokens), and Ollama
+# silently truncates the start of an over-long prompt (rules + persona card). Same weights.
+# Build: ollama create olmo-3-ctx8k:7b-instruct -f configs/v2/ollama/Modelfile.olmo3-7b-instruct-ctx8k
+FROM olmo-3:7b-instruct
+PARAMETER num_ctx 8192

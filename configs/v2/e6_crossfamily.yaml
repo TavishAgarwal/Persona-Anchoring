@@ -1,0 +1,20 @@
+# E6: the E1 commons design on a second model family (OLMo-3 7B Instruct, run after review). experiment=e1_commons on purpose,
+# so runs land next to E1 and `v2_analyze.py --exp e1_commons --all-models` picks them up.
+# Full design (9 arms x 3 mixes x 10 seeds); every arm runs on every model.
+# Before sweeping, run scripts/v2_smoke.py on each model (parse rate, thinking off, seed support).
+#   0  Ollama olmo-3-ctx8k:7b-instruct = olmo-3:7b-instruct with num_ctx 8192
+#      (configs/v2/ollama/Modelfile.olmo3-7b-instruct-ctx8k). Run with ONE worker: on the M4 (16 GB)
+#      parallel requests lower throughput (benchmark 2026-10-12: 12.5 calls/min at 1, ~9 at 2-6).
+experiment: e1_commons
+env: commons
+arms: [no_persona, unanchored, structure_only, light, scramble_id, flip_disp, scramble_cross, pinned, strong]
+mixes: [coop, mixed, selfish]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+scenario:
+  n_agents: 10
+  n_rounds: 24
+  memory_rounds: 4
+  reinject_every: 3
+  regen_noise_sd: 0.05
+models:
+  - {provider: ollama, model: "olmo-3-ctx8k:7b-instruct", temperature: 0.7, max_tokens: 160}
